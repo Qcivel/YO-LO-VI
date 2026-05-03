@@ -1,0 +1,261 @@
+/* =========================================
+   1. Variables et Réinitialisation (Reset)
+   ========================================= */
+:root {
+    --color-text: #111111;
+    --color-text-light: #666666;
+    --color-bg: #ffffff;
+    --font-main: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --transition-speed: 0.3s;
+}
+
+/* Reset de base pour annuler les marges par défaut des navigateurs */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Rend les polices plus nettes */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-speed) ease;
+}
+
+/* Conteneur global pour centrer et limiter la largeur du site */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* =========================================
+   2. Header (En-tête)
+   ========================================= */
+.site-header {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.main-nav a {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.main-nav a:hover {
+    color: var(--color-text-light);
+}
+
+.picture-header img{
+    height: 600px;
+    width: 100%;
+}
+/* =========================================
+   3. Hero Section (Texte d'intro)
+   ========================================= */
+.hero {
+    text-align: center;
+    padding: 5rem 0 2rem;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   4. Section des Artistes (Les 4 Ronds)
+   ========================================= */
+.artists-section {
+    padding: 2rem 0 6rem;
+}
+
+.artists-grid {
+    display: flex;
+    justify-content: center;
+    gap: 4rem; /* Espace entre les artistes */
+    flex-wrap: wrap; /* Permet le passage à la ligne sur petit écran */
+}
+
+.artist-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+/*  rond pour la photo */
+.artist-portrait {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%; /* Transforme le carré en rond parfait */
+    background-color: #eeeeee; /* Couleur de fond temporaire si pas d'image */
+    background-size: cover; /* L'image remplit tout le cercle */
+    background-position: center; /* Centre l'image */
+    margin-bottom: 1.5rem;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+/* Effet au survol (Hover) */
+.artist-card:hover .artist-portrait {
+    transform: translateY(-5px); /* Monte légèrement */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Ajoute une ombre douce */
+}
+
+.artist-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.artist-card:hover .artist-name {
+    opacity: 0.6;
+}
+
+/* =========================================
+    Le projet
+   ========================================= */
+
+.projet {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    width: 80%;
+    margin: 0 auto; /* Centre la section horizontalement sur la page */
+}
+
+/* =========================================
+    Détail des artistes
+   ========================================= */
+/* 1. Le conteneur parent qui englobe tout */
+.artists-details {
+    width: 100%;
+    padding: 50px 0;
+}
+
+/* 2. L'article : C'est lui qu'on centre sur la page */
+.artist-article {
+    display: flex;
+    align-items: center; /* Centre le texte verticalement par rapport à l'image */
+    justify-content: center; /* Centre le contenu horizontalement à l'intérieur du bloc */
+    
+    /* CENTRAGE SUR LA PAGE */
+    width: 90%;          /* Prend 90% de la largeur sur petit écran */
+    max-width: 1100px;   /* Ne dépasse pas 1100px sur grand écran pour rester élégant */
+    margin: 0 auto;      /* MAGIE : Centre le bloc entier horizontalement */
+    
+    gap: 80px;           /* Espace entre la colonne image et la colonne texte */
+    margin-bottom: 100px;
+}
+
+/* 3. Colonne de gauche (Image + Nom) */
+.artist-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligne le nom et l'image à gauche de leur propre colonne */
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.artist-profile img {
+    height: 450px;
+    width: auto;
+    object-fit: cover;
+    
+}
+
+/* 4. Colonne de droite (Le texte) */
+.artist-bio {
+    flex-grow: 1;
+    max-width: 500px;   /* On limite la largeur du texte pour qu'il soit bien proportionné face à l'image */
+    text-align: left;    /* Le texte reste aligné à gauche pour la lisibilité */
+}
+
+.artist-bio a {
+    color: blue;
+}
+
+
+
+
+
+/* =========================================
+   5. Footer (Pied de page)
+   ========================================= */
+.site-footer {
+    text-align: center;
+    padding: 3rem 0;
+    border-top: 1px solid #f0f0f0;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+}
+
+/* =========================================
+   6. Media Queries (Responsive Design)
+   ========================================= */
+/* Pour les tablettes */
+@media (max-width: 900px) {
+    .artists-grid {
+        gap: 2rem;
+    }
+    .artist-portrait {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Pour les téléphones */
+@media (max-width: 600px) {
+    .site-header .container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .artists-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+    }
+    
+    .artist-portrait {
+        width: 200px;
+        height: 200px;
+    }
+}
